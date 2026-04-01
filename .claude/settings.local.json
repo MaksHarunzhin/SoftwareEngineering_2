@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find c:/Users/maski/OneDrive/Документы/SoftwareEngineering/HW_2/EPIC_System/src -name *.cpp -o -name *.hpp)"
+    ]
+  }
+}

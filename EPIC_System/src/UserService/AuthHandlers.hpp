@@ -8,7 +8,10 @@ class RegisterHandler final
     : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-register";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  RegisterHandler(const userver::components::ComponentConfig& config,
+                  const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,
@@ -19,7 +22,10 @@ class RegisterHandler final
 class LoginHandler final : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-login";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  LoginHandler(const userver::components::ComponentConfig& config,
+               const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,
@@ -30,7 +36,10 @@ class LoginHandler final : public userver::server::handlers::HttpHandlerBase {
 class LogoutHandler final : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-logout";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  LogoutHandler(const userver::components::ComponentConfig& config,
+                const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,

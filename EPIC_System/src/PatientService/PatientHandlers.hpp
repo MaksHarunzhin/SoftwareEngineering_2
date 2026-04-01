@@ -9,7 +9,10 @@ class PatientsHandler final
     : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-patients";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  PatientsHandler(const userver::components::ComponentConfig& config,
+                  const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,
@@ -21,7 +24,10 @@ class PatientByIdHandler final
     : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-patient-by-id";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  PatientByIdHandler(const userver::components::ComponentConfig& config,
+                     const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,

@@ -2,10 +2,8 @@
 
 #include "../AuthHelper.hpp"
 #include "../JsonHelper.hpp"
-#include "../Storage.hpp"
 
 #include <userver/formats/json/serialize.hpp>
-#include <userver/formats/json/value_builder.hpp>
 #include <userver/server/http/http_status.hpp>
 
 namespace EPIC::PatientService {
@@ -18,14 +16,14 @@ std::string PatientsHandler::HandleRequestThrow(
   if (req.GetMethod() == userver::server::http::HttpMethod::kPost) {
     auto body = userver::formats::json::FromString(req.RequestBody());
     Patient p;
-    p.first_name = body["first_name"].As<std::string>("");
-    p.last_name = body["last_name"].As<std::string>("");
-    p.middle_name = body["middle_name"].As<std::string>("");
-    p.birth_date = body["birth_date"].As<std::string>("");
-    p.policy_number = body["policy_number"].As<std::string>("");
+    p.firstName = body["first_name"].As<std::string>("");
+    p.lastName = body["last_name"].As<std::string>("");
+    p.middleName = body["middle_name"].As<std::string>("");
+    p.birthDate = body["birth_date"].As<std::string>("");
+    p.policyNumber = body["policy_number"].As<std::string>("");
     p.phone = body["phone"].As<std::string>("");
 
-    if (p.first_name.empty() || p.last_name.empty()) {
+    if (p.firstName.empty() || p.lastName.empty()) {
       req.SetResponseStatus(userver::server::http::HttpStatus::kBadRequest);
       return R"({"error":"first_name and last_name are required"})";
     }
@@ -42,7 +40,9 @@ std::string PatientsHandler::HandleRequestThrow(
     auto patients = Storage::Instance().FindPatientsByName(req.GetArg("name"));
     userver::formats::json::ValueBuilder arr(
         userver::formats::json::Type::kArray);
-    for (const auto& p : patients) arr.PushBack(PatientToJson(p));
+    for (const auto& p : patients) {
+      arr.PushBack(PatientToJson(p));
+    }
     return userver::formats::json::ToString(arr.ExtractValue());
   }
 
@@ -55,14 +55,14 @@ std::string PatientByIdHandler::HandleRequestThrow(
     userver::server::request::RequestContext&) const {
   RequireAuth(req);
 
-  int patient_id;
+  int patientId;
   try {
-    patient_id = std::stoi(req.GetPathArg("id"));
+    patientId = std::stoi(req.GetPathArg("id"));
   } catch (const std::exception&) {
     req.SetResponseStatus(userver::server::http::HttpStatus::kBadRequest);
     return R"({"error":"Invalid id"})";
   }
-  auto patient = Storage::Instance().GetPatient(patient_id);
+  auto patient = Storage::Instance().GetPatient(patientId);
   if (!patient) {
     req.SetResponseStatus(userver::server::http::HttpStatus::kNotFound);
     return R"({"error":"Patient not found"})";

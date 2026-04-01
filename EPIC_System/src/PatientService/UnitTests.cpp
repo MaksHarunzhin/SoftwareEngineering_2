@@ -8,11 +8,11 @@ UTEST(PatientStorage, AddPatientReturnsPositiveId) {
   auto& storage = EPIC::Storage::Instance();
 
   EPIC::Patient p;
-  p.first_name = "Пётр";
-  p.last_name = "Петров";
-  p.middle_name = "Сергеевич";
-  p.birth_date = "1990-05-15";
-  p.policy_number = "1234567890";
+  p.firstName = "Пётр";
+  p.lastName = "Петров";
+  p.middleName = "Сергеевич";
+  p.birthDate = "1990-05-15";
+  p.policyNumber = "1234567890";
   p.phone = "+79001234567";
 
   int id = storage.AddPatient(p);
@@ -23,12 +23,12 @@ UTEST(PatientStorage, AddPatientIdsIncrement) {
   auto& storage = EPIC::Storage::Instance();
 
   EPIC::Patient p1;
-  p1.first_name = "A";
-  p1.last_name = "B";
+  p1.firstName = "A";
+  p1.lastName = "B";
 
   EPIC::Patient p2;
-  p2.first_name = "C";
-  p2.last_name = "D";
+  p2.firstName = "C";
+  p2.lastName = "D";
 
   int id1 = storage.AddPatient(p1);
   int id2 = storage.AddPatient(p2);
@@ -41,11 +41,11 @@ UTEST(PatientStorage, GetPatientByIdSuccess) {
   auto& storage = EPIC::Storage::Instance();
 
   EPIC::Patient p;
-  p.first_name = "Иван";
-  p.last_name = "Сидоров";
-  p.middle_name = "Петрович";
-  p.birth_date = "1985-12-01";
-  p.policy_number = "9876543210";
+  p.firstName = "Иван";
+  p.lastName = "Сидоров";
+  p.middleName = "Петрович";
+  p.birthDate = "1985-12-01";
+  p.policyNumber = "9876543210";
   p.phone = "+79009876543";
 
   int id = storage.AddPatient(p);
@@ -53,11 +53,11 @@ UTEST(PatientStorage, GetPatientByIdSuccess) {
   auto found = storage.GetPatient(id);
   ASSERT_TRUE(found.has_value());
   EXPECT_EQ(found->id, id);
-  EXPECT_EQ(found->first_name, "Иван");
-  EXPECT_EQ(found->last_name, "Сидоров");
-  EXPECT_EQ(found->middle_name, "Петрович");
-  EXPECT_EQ(found->birth_date, "1985-12-01");
-  EXPECT_EQ(found->policy_number, "9876543210");
+  EXPECT_EQ(found->firstName, "Иван");
+  EXPECT_EQ(found->lastName, "Сидоров");
+  EXPECT_EQ(found->middleName, "Петрович");
+  EXPECT_EQ(found->birthDate, "1985-12-01");
+  EXPECT_EQ(found->policyNumber, "9876543210");
   EXPECT_EQ(found->phone, "+79009876543");
 }
 
@@ -74,45 +74,45 @@ UTEST(PatientStorage, FindPatientsByNameCaseInsensitive) {
   auto& storage = EPIC::Storage::Instance();
 
   EPIC::Patient p;
-  p.first_name = "Uniquepatientabc";
-  p.last_name = "Testlastdef";
-  p.middle_name = "Mid";
+  p.firstName = "Uniquepatientabc";
+  p.lastName = "Testlastdef";
+  p.middleName = "Mid";
 
   storage.AddPatient(p);
 
   auto results = storage.FindPatientsByName("uniquepatientabc");
   ASSERT_GE(results.size(), 1u);
-  EXPECT_EQ(results[0].first_name, "Uniquepatientabc");
+  EXPECT_EQ(results[0].firstName, "Uniquepatientabc");
 }
 
 UTEST(PatientStorage, FindPatientsByLastName) {
   auto& storage = EPIC::Storage::Instance();
 
   EPIC::Patient p;
-  p.first_name = "X";
-  p.last_name = "Rarenamelastxyz";
-  p.middle_name = "";
+  p.firstName = "X";
+  p.lastName = "Rarenamelastxyz";
+  p.middleName = "";
 
   storage.AddPatient(p);
 
   auto results = storage.FindPatientsByName("rarenamelastxyz");
   ASSERT_GE(results.size(), 1u);
-  EXPECT_EQ(results[0].last_name, "Rarenamelastxyz");
+  EXPECT_EQ(results[0].lastName, "Rarenamelastxyz");
 }
 
 UTEST(PatientStorage, FindPatientsByMiddleName) {
   auto& storage = EPIC::Storage::Instance();
 
   EPIC::Patient p;
-  p.first_name = "Y";
-  p.last_name = "Z";
-  p.middle_name = "Raremiddlexyz";
+  p.firstName = "Y";
+  p.lastName = "Z";
+  p.middleName = "Raremiddlexyz";
 
   storage.AddPatient(p);
 
   auto results = storage.FindPatientsByName("raremiddlexyz");
   ASSERT_GE(results.size(), 1u);
-  EXPECT_EQ(results[0].middle_name, "Raremiddlexyz");
+  EXPECT_EQ(results[0].middleName, "Raremiddlexyz");
 }
 
 UTEST(PatientStorage, FindPatientsByNameNoMatch) {

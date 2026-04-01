@@ -7,7 +7,10 @@ namespace EPIC::UserService {
 class UsersHandler final : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-users";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  UsersHandler(const userver::components::ComponentConfig& config,
+               const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,

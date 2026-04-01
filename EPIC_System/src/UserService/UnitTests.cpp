@@ -9,9 +9,9 @@ UTEST(UserStorage, AddUserReturnsPositiveId) {
 
   EPIC::User u;
   u.login = "ut_add_1";
-  u.password_hash = "pass";
-  u.first_name = "John";
-  u.last_name = "Doe";
+  u.passwordHash = "pass";
+  u.firstName = "John";
+  u.lastName = "Doe";
   u.role = "doctor";
 
   int id = storage.AddUser(u);
@@ -23,16 +23,16 @@ UTEST(UserStorage, AddUserIdsIncrement) {
 
   EPIC::User u1;
   u1.login = "ut_inc_1";
-  u1.password_hash = "p1";
-  u1.first_name = "A";
-  u1.last_name = "B";
+  u1.passwordHash = "p1";
+  u1.firstName = "A";
+  u1.lastName = "B";
   u1.role = "doctor";
 
   EPIC::User u2;
   u2.login = "ut_inc_2";
-  u2.password_hash = "p2";
-  u2.first_name = "C";
-  u2.last_name = "D";
+  u2.passwordHash = "p2";
+  u2.firstName = "C";
+  u2.lastName = "D";
   u2.role = "nurse";
 
   int id1 = storage.AddUser(u1);
@@ -47,9 +47,9 @@ UTEST(UserStorage, FindUserByLoginSuccess) {
 
   EPIC::User u;
   u.login = "ut_find_login";
-  u.password_hash = "secret";
-  u.first_name = "Alice";
-  u.last_name = "Wonder";
+  u.passwordHash = "secret";
+  u.firstName = "Alice";
+  u.lastName = "Wonder";
   u.role = "admin";
 
   storage.AddUser(u);
@@ -57,8 +57,8 @@ UTEST(UserStorage, FindUserByLoginSuccess) {
   auto found = storage.FindUserByLogin("ut_find_login");
   ASSERT_TRUE(found.has_value());
   EXPECT_EQ(found->login, "ut_find_login");
-  EXPECT_EQ(found->first_name, "Alice");
-  EXPECT_EQ(found->last_name, "Wonder");
+  EXPECT_EQ(found->firstName, "Alice");
+  EXPECT_EQ(found->lastName, "Wonder");
   EXPECT_EQ(found->role, "admin");
 }
 
@@ -76,9 +76,9 @@ UTEST(UserStorage, GetUserByIdSuccess) {
 
   EPIC::User u;
   u.login = "ut_getbyid";
-  u.password_hash = "pwd";
-  u.first_name = "Bob";
-  u.last_name = "Builder";
+  u.passwordHash = "pwd";
+  u.firstName = "Bob";
+  u.lastName = "Builder";
   u.role = "doctor";
 
   int id = storage.AddUser(u);
@@ -103,16 +103,16 @@ UTEST(UserStorage, FindUsersByNameCaseInsensitive) {
 
   EPIC::User u;
   u.login = "ut_namesearch";
-  u.password_hash = "pwd";
-  u.first_name = "Uniquenamexyz";
-  u.last_name = "Testovich";
+  u.passwordHash = "pwd";
+  u.firstName = "Uniquenamexyz";
+  u.lastName = "Testovich";
   u.role = "nurse";
 
   storage.AddUser(u);
 
   auto results = storage.FindUsersByName("uniquenamexyz");
   ASSERT_GE(results.size(), 1u);
-  EXPECT_EQ(results[0].first_name, "Uniquenamexyz");
+  EXPECT_EQ(results[0].firstName, "Uniquenamexyz");
 }
 
 UTEST(UserStorage, FindUsersByNameNoMatch) {
@@ -129,9 +129,9 @@ UTEST(UserSession, CreateSessionReturnsToken) {
 
   EPIC::User u;
   u.login = "ut_session_user";
-  u.password_hash = "pwd";
-  u.first_name = "S";
-  u.last_name = "U";
+  u.passwordHash = "pwd";
+  u.firstName = "S";
+  u.lastName = "U";
   u.role = "doctor";
 
   int uid = storage.AddUser(u);
@@ -145,9 +145,9 @@ UTEST(UserSession, ValidateSessionSuccess) {
 
   EPIC::User u;
   u.login = "ut_validate_user";
-  u.password_hash = "pwd";
-  u.first_name = "V";
-  u.last_name = "U";
+  u.passwordHash = "pwd";
+  u.firstName = "V";
+  u.lastName = "U";
   u.role = "admin";
 
   int uid = storage.AddUser(u);
@@ -170,9 +170,9 @@ UTEST(UserSession, DeleteSessionInvalidatesToken) {
 
   EPIC::User u;
   u.login = "ut_delete_session";
-  u.password_hash = "pwd";
-  u.first_name = "D";
-  u.last_name = "S";
+  u.passwordHash = "pwd";
+  u.firstName = "D";
+  u.lastName = "S";
   u.role = "nurse";
 
   int uid = storage.AddUser(u);
@@ -192,9 +192,9 @@ UTEST(UserSession, TwoSessionsAreIndependent) {
 
   EPIC::User u;
   u.login = "ut_two_sessions";
-  u.password_hash = "pwd";
-  u.first_name = "T";
-  u.last_name = "S";
+  u.passwordHash = "pwd";
+  u.firstName = "T";
+  u.lastName = "S";
   u.role = "doctor";
 
   int uid = storage.AddUser(u);

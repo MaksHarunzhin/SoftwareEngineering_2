@@ -12,7 +12,7 @@ class Storage {
   static Storage& Instance();
 
   // Функции для реализации управления рабочими сессиями и аутентификацией
-  std::string CreateSession(int user_id);
+  std::string CreateSession(int userId);
   std::optional<int> ValidateSession(const std::string& token) const;
   void DeleteSession(const std::string& token);
 
@@ -30,10 +30,10 @@ class Storage {
   // Функции для реализации сервиса записей
   int AddRecord(MedicalRecord r);
   std::optional<MedicalRecord> GetRecord(int id) const;
-  std::vector<MedicalRecord> GetPatientRecords(int patient_id) const;
+  std::vector<MedicalRecord> GetPatientRecords(int patientId) const;
 
  private:
-  Storage() = default;
+  Storage() {}
 
   static std::string ToLower(std::string s);
   static std::string GenerateToken();
@@ -45,8 +45,8 @@ class Storage {
   std::unordered_map<int, MedicalRecord> records_;
   std::unordered_map<std::string, int> sessions_;
 
-  int next_user_id_ = 0;
-  int next_patient_id_ = 0;
-  int next_record_id_ = 0;
+  int nextUserId_ = 0;
+  int nextPatientId_ = 0;
+  int nextRecordId_ = 0;
 };
 }  // namespace EPIC

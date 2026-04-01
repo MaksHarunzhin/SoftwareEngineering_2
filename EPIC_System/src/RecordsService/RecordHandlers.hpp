@@ -7,7 +7,10 @@ namespace EPIC::RecordsService {
 class RecordsHandler final : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-records";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  RecordsHandler(const userver::components::ComponentConfig& config,
+                 const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,
@@ -19,7 +22,10 @@ class RecordByIdHandler final
     : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-record-by-id";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  RecordByIdHandler(const userver::components::ComponentConfig& config,
+                    const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,
@@ -32,7 +38,10 @@ class PatientRecordsHandler final
     : public userver::server::handlers::HttpHandlerBase {
  public:
   static constexpr std::string_view kName = "handler-patient-records";
-  using HttpHandlerBase::HttpHandlerBase;
+
+  PatientRecordsHandler(const userver::components::ComponentConfig& config,
+                        const userver::components::ComponentContext& context)
+      : HttpHandlerBase(config, context) {}
 
   std::string HandleRequestThrow(
       const userver::server::http::HttpRequest& req,
